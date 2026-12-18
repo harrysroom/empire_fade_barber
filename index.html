@@ -501,7 +501,7 @@ section{padding:80px 0;}
 
 <!-- SOCIAL MEDIA LOGOS -->
 <div class="socials">
-<a class="social" id="igLink" href="https://www.instagram.com/empire_fade_barbershop/" target="_blank" rel="noopener" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<a class="social" id="igLink" href="https://www.instagram.com/empire_fade_berbershop" target="_blank" rel="noopener" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
 <a class="social" href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
 <a class="social" href="https://www.google.com/maps/dir/?api=1&destination=Mainzer+Str.+4%2C+65239+Hochheim+am+Main" target="_blank" rel="noopener" title="Google Maps"><i class="fa-brands fa-google"></i></a>
 </div>
@@ -536,6 +536,10 @@ section{padding:80px 0;}
 <div class="footerbrand">𝓔𝓜𝓟𝓘𝓡𝓔 𝓕𝓐𝓓𝓔</div>
 <p>© <span id="year"></span> Fade Empire Barbershop</p>
 <p>Mit jedem Schnitt wächst dein Charme.</p>
+<div style="display:flex;gap:14px;align-items:center">
+<a href="https://www.instagram.com/empire_fade_berbershop" target="_blank" rel="noopener" title="Instagram" style="width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);box-shadow:0 14px 30px rgba(214,41,118,.4);transition:.35s" onmouseover="this.style.transform='translateY(-4px) rotate(-4deg) scale(1.06)'" onmouseout="this.style.transform=''"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.3" fill="#fff" stroke="none"/></svg></a>
+<a href="https://wa.me/4917624122122" target="_blank" rel="noopener" title="WhatsApp" style="width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#2ee06f,#128c4b);box-shadow:0 14px 30px rgba(18,140,75,.4);transition:.35s" onmouseover="this.style.transform='translateY(-4px) rotate(4deg) scale(1.06)'" onmouseout="this.style.transform=''"><svg width="29" height="29" viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.9 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.2-4.2-.9-3.6-1.4-5.8-5-6-5.3-.2-.2-1.4-1.9-1.4-3.6s.9-2.5 1.2-2.9c.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.2.5.1.7-.1l1.2-1.4c.2-.3.4-.2.8-.1l2.7 1.3c.3.2.6.3.7.4 0 .2 0 .8-.3 1.5z"/></svg></a>
+</div>
 <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutzerklärung</a></p>
 </div>
 </footer>
@@ -788,7 +792,7 @@ document.getElementById("emailText").textContent = data.email;
 document.getElementById("emailLink").href = "mailto:"+data.email;
 
 const instagram = data.instagram.replace(/^@/,"");
-document.getElementById("igLink").href = "https://www.instagram.com/" + instagram + "/";
+document.getElementById("igLink").href = "https://www.instagram.com/empire_fade_berbershop";
 
 data.gallery.forEach((image,index)=>{
 const el = document.getElementById("g"+(index+1));
@@ -1221,11 +1225,11 @@ document.getElementById("pin").value = "";
 <style>
 /* 360 + 3D slow scroll */
 html{scroll-behavior:smooth}
-.reveal{transform:perspective(1100px) rotateX(20deg) translateY(72px) scale(.96);transition:opacity 1.35s cubic-bezier(.16,1,.3,1),transform 1.35s cubic-bezier(.16,1,.3,1)}
+.reveal{transform:perspective(1100px) rotateX(26deg) translateY(96px) scale(.94);transition:opacity 1.7s cubic-bezier(.16,1,.3,1),transform 1.7s cubic-bezier(.16,1,.3,1)}
 .reveal.show{transform:none}
-.hero-photo{transform-style:preserve-3d;transition:transform .25s ease-out;cursor:grab}
-.badge{animation:badgeSpin 14s linear infinite}
-@keyframes badgeSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.hero-photo{transform-style:preserve-3d;transition:transform .25s ease-out}
+.badge{animation:badgeSpin 7s ease-in-out infinite alternate}
+@keyframes badgeSpin{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
 .gallerygrid{perspective:1200px}
 .galleryitem{transform-style:preserve-3d;transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s;will-change:transform}
 .galleryitem:hover{box-shadow:0 38px 70px rgba(33,24,21,.42)}
@@ -1247,7 +1251,7 @@ function tilt(){tick=false;const vh=innerHeight;
 items.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
 const p=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/(vh/2)));
 const dir=i%2?1:-1;
-el.style.transform=`perspective(1100px) rotateX(${p*10}deg) rotateY(${p*dir*7}deg) translateY(${p*14}px)`})}
+el.style.transform=`perspective(1100px) rotateX(${p*15}deg) rotateY(${p*dir*10}deg) translateY(${p*22}px)`})}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(tilt)}},{passive:true});tilt();
 document.querySelectorAll('.galleryitem').forEach(el=>{
 el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -1257,11 +1261,7 @@ const grid=document.querySelector('.gallerygrid');
 if(grid){const b=document.createElement('button');b.className='btn360';b.textContent='↻ 360° Galerie drehen';
 b.onclick=()=>document.querySelectorAll('.galleryitem').forEach((el,i)=>{el.classList.remove('spin360');void el.offsetWidth;el.style.animationDelay=(i*140)+'ms';el.classList.add('spin360')});
 grid.after(b)}
-const hero=document.querySelector('.hero-photo');let drag=null,ry=0;
-if(hero){hero.addEventListener('pointerdown',e=>{drag=e.clientX;hero.setPointerCapture(e.pointerId)});
-hero.addEventListener('pointermove',e=>{if(drag===null)return;ry+=(e.clientX-drag)*.6;drag=e.clientX;
-hero.style.transform=`perspective(1200px) rotateY(${ry}deg)`});
-hero.addEventListener('pointerup',()=>drag=null)}
+
 })();
 </script>
 </body>
