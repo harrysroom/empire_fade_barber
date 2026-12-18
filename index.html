@@ -264,6 +264,7 @@ section{padding:80px 0;}
 .slots-grid{grid-template-columns:repeat(3,1fr);}
 }
 </style>
+<link rel="preload" as="image" href="assets/hero.jpg">
 </head>
 
 <body>
@@ -315,7 +316,7 @@ section{padding:80px 0;}
 </div>
 
 <div class="hero-photo reveal d2">
-<img id="heroImg" src="assets/empire-flyer-front.jpg" alt="Fade Empire Barbershop">
+<img id="heroImg" src="assets/hero.jpg" fetchpriority="high" alt="Fade Empire Barbershop">
 <div class="photo-caption">
 <small>Fade Empire</small>
 <strong>Tradition trifft Stil</strong>
@@ -468,11 +469,11 @@ section{padding:80px 0;}
 <h2>Stil, der <span class="gold">sichtbar</span> bleibt.</h2>
 </div>
 <div class="gallerygrid">
-<div class="galleryitem reveal"><img id="g1" src="assets/empire-flyer-front.jpg" alt="Fade Empire"><span class="caption">Fade Empire</span></div>
-<div class="galleryitem reveal d1"><img id="g2" src="assets/empire-flyer-services.jpg" alt="Fade Empire"><span class="caption">Leistungen</span></div>
-<div class="galleryitem reveal d2"><img id="g3" src="assets/empire-flyer-front.jpg" alt="Fade Empire"><span class="caption">Tradition</span></div>
-<div class="galleryitem reveal d1"><img id="g4" src="assets/empire-flyer-services.jpg" alt="Fade Empire"><span class="caption">Präzision</span></div>
-<div class="galleryitem reveal d2"><img id="g5" src="assets/empire-flyer-front.jpg" alt="Fade Empire"><span class="caption">Stil</span></div>
+<div class="galleryitem reveal"><img id="g1" src="assets/gallery-1.jpg" loading="lazy" decoding="async" alt="Fade Empire"><span class="caption">Fade Empire</span></div>
+<div class="galleryitem reveal d1"><img id="g2" src="assets/gallery-2.jpg" loading="lazy" decoding="async" alt="Fade Empire"><span class="caption">Leistungen</span></div>
+<div class="galleryitem reveal d2"><img id="g3" src="assets/gallery-3.jpg" loading="lazy" decoding="async" alt="Fade Empire"><span class="caption">Tradition</span></div>
+<div class="galleryitem reveal d1"><img id="g4" src="assets/gallery-4.jpg" loading="lazy" decoding="async" alt="Fade Empire"><span class="caption">Präzision</span></div>
+<div class="galleryitem reveal d2"><img id="g5" src="assets/gallery-5.jpg" loading="lazy" decoding="async" alt="Fade Empire"><span class="caption">Stil</span></div>
 </div>
 </div>
 </section>
@@ -614,7 +615,7 @@ section{padding:80px 0;}
 <div class="card">
 <h3>Hero-Bild</h3>
 <input id="heroUpload" type="file" accept="image/*" style="margin-top:13px">
-<img id="heroPreview" class="preview" src="assets/empire-flyer-front.jpg">
+<img id="heroPreview" class="preview" src="assets/hero.jpg">
 </div>
 
 <!-- GALERIE -->
@@ -682,13 +683,13 @@ phone:"06146 849 89 54",
 email:"EmpireFade@web.de",
 instagram:"empire_fade_barbershop",
 prices:["20 €","30 €","15 €","15 €","18 €","15 €","7 €","3 €","40 €"],
-hero:"assets/empire-flyer-front.jpg",
+hero:"assets/hero.jpg",
 gallery:[
-"assets/empire-flyer-front.jpg",
-"assets/empire-flyer-services.jpg",
-"assets/empire-flyer-front.jpg",
-"assets/empire-flyer-services.jpg",
-"assets/empire-flyer-front.jpg"
+"assets/gallery-1.jpg",
+"assets/gallery-2.jpg",
+"assets/gallery-3.jpg",
+"assets/gallery-4.jpg",
+"assets/gallery-5.jpg"
 ]
 };
 
@@ -728,6 +729,7 @@ updateLiveHours();
 
 // INHALTE INITIAL LADEN (AUS SUPABASE ODER FALLBACK)
 async function initData() {
+  render();
   if (supabaseClient) {
     try {
       const { data: dbResult, error } = await supabaseClient
@@ -736,7 +738,10 @@ async function initData() {
         .eq('id', 'main_content')
         .single();
       if (dbResult && dbResult.data) {
-        data = { ...DEFAULT, ...dbResult.data };
+        const cloud = { ...dbResult.data };
+        if (typeof cloud.hero === "string" && cloud.hero.length > 400000) delete cloud.hero;
+        if (Array.isArray(cloud.gallery)) cloud.gallery = cloud.gallery.map((g,i)=> (typeof g === "string" && g.length > 400000) ? DEFAULT.gallery[i] : g);
+        data = { ...DEFAULT, ...cloud };
       }
     } catch (e) {
       console.log("Nutze lokale Daten als Fallback");
@@ -1150,7 +1155,18 @@ await fetchBookedSlots();
 
 function fileToDataURL(file, cb){
 const reader = new FileReader();
-reader.onload = ()=> cb(reader.result);
+reader.onload = ()=>{
+  const img = new Image();
+  img.onload = ()=>{
+    const max = 1400, scale = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    cb(c.toDataURL("image/jpeg", .82));
+  };
+  img.onerror = ()=> cb(reader.result);
+  img.src = reader.result;
+};
 reader.readAsDataURL(file);
 }
 
